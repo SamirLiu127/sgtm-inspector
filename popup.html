@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGTM Inspector</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔍 SGTM Inspector</h1>
+      <div class="controls">
+        <button id="clearBtn" class="btn btn-secondary">Clear</button>
+        <button id="exportBtn" class="btn btn-primary">Export</button>
+      </div>
+    </header>
+    
+    <div class="stats">
+      <span id="requestCount">0 requests</span>
+      <span id="endpointInfo"></span>
+    </div>
+    
+    <div id="requestList" class="request-list">
+      <div class="empty-state">
+        <p>No Server-Side GTM requests detected yet.</p>
+        <p class="hint">Requests to <code>/g/collect</code> or <code>/mp/collect</code> on non-Google domains will appear here.</p>
+      </div>
+    </div>
+    
+    <div id="requestDetail" class="request-detail hidden">
+      <div class="detail-header">
+        <button id="backBtn" class="btn btn-small">← Back</button>
+        <span id="detailTitle"></span>
+      </div>
+      <div id="detailContent" class="detail-content"></div>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
